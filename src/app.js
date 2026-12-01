@@ -1,5 +1,7 @@
 const express = require("express");
 
+const businessCategoryRoutes = require("./routes/businessCategoryRoutes");
+
 const app = express();
 
 // Middleware
@@ -12,5 +14,8 @@ app.get("/health", (req, res) => {
     message: "EkomX API is running",
   });
 });
+
+// Business category routes
+app.use("/api/v1/business-categories", businessCategoryRoutes);
 
 module.exports = app;
